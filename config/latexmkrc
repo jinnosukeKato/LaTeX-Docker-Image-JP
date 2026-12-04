@@ -1,0 +1,46 @@
+# -*- mode: perl -*-
+# Default latexmk configuration for tex-env.
+#
+# Installed in the image as /etc/latexmkrc (latexmk's system RC file).
+# latexmk reads RC files in this order, later ones overriding earlier ones:
+#   1. /etc/latexmkrc              <- this file
+#   2. $HOME/.latexmkrc            (HOME=/tmp in the container; normally absent)
+#   3. ./latexmkrc or ./.latexmkrc in the project directory
+# so any setting below can be overridden per manuscript.
+
+# ---------------------------------------------------------------------------
+# Engine
+# ---------------------------------------------------------------------------
+# 4 = LuaLaTeX -> PDF (default).
+# Manuscripts based on upLaTeX templates (ipsj.cls, ieicej.cls, jsarticle...)
+# only need this line in their own .latexmkrc:
+#     $pdf_mode = 3;    # uplatex -> dvipdfmx
+# because $latex / $dvipdf below are already set up for upLaTeX.
+$pdf_mode        = 4;
+$dvi_mode        = 0;
+$postscript_mode = 0;
+
+my $tex_opts = '-synctex=1 -interaction=nonstopmode -file-line-error';
+$lualatex = "lualatex $tex_opts %O %S";
+$latex    = "uplatex $tex_opts %O %S";
+$pdflatex = "pdflatex $tex_opts %O %S";
+$xelatex  = "xelatex $tex_opts %O %S";
+$dvipdf   = 'dvipdfmx %O -o %D %S';
+
+# ---------------------------------------------------------------------------
+# Bibliography
+# ---------------------------------------------------------------------------
+# latexmk picks the tool per document:
+#   biblatex (writes .bcf)       -> $biber
+#   \bibliography{...} + .bst    -> $bibtex (upbibtex: UTF-8 Japanese aware,
+#                                   also fine for plain ASCII .bst like IEEEtran)
+$biber  = 'biber %O %S';
+$bibtex = 'upbibtex %O %S';
+# Run biber/bibtex only when the .bib files exist; `latexmk -c` keeps the .bbl
+# when they don't (e.g. a manuscript that ships only a .bbl, as for arXiv).
+$bibtex_use = 1.5;
+
+# ---------------------------------------------------------------------------
+# Cleanup (`latexmk -c` / `latexmk -C`)
+# ---------------------------------------------------------------------------
+$clean_ext = 'synctex.gz synctex.gz(busy) run.xml nav snm vrb';
