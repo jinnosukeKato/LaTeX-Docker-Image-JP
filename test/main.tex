@@ -1,0 +1,52 @@
+% Smoke test for tex-env: LuaLaTeX + luatexja + biblatex/biber (default latexmkrc).
+%   docker run --rm --user $(id -u):$(id -g) -v "$PWD":"$PWD" -w "$PWD" tex-env:latest latexmk main.tex
+\documentclass[a4paper]{ltjsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{refs.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\title{tex-env 動作確認}
+\author{テスト}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{日本語}
+これは LuaLaTeX と \texttt{luatexja} による日本語組版のテストです。
+和欧混植、{\gtfamily ゴシック体}、\textbf{太字}、「約物」の処理を確認します~\cite{yamada2024}。
+
+\section{English}
+The quick brown fox jumps over the lazy dog~\cite{knuth1984}.
+Standard gravity is \qty{9.80665}{\metre\per\second\squared}.
+
+\begin{table}[h]
+  \centering
+  \caption{表のテスト}
+  \begin{tabular}{lr}
+    \toprule
+    項目 & 値 \\
+    \midrule
+    Alpha & 1.0 \\
+    ベータ & 2.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{数式}
+\Cref{eq:gauss} はガウス積分です。
+\begin{equation}
+  \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}
+  \label{eq:gauss}
+\end{equation}
+\begin{align}
+  \nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, &
+  \sum_{k=1}^{n} k &= \frac{n(n+1)}{2}.
+\end{align}
+
+\printbibliography
+\end{document}
