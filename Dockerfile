@@ -69,11 +69,11 @@ LABEL org.opencontainers.image.title="tex-env" \
 # ghostscript : EPS -> PDF conversion (epstopdf) for figures
 # libfontconfig1 : xetex
 RUN set -eux; \
-    apt update; \
-    apt install -y --no-install-recommends \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
         perl libyaml-tiny-perl libfile-homedir-perl libunicode-linebreak-perl \
         ghostscript libfontconfig1; \
-    apt clean; \
+    apt-get clean; \
     rm -rf /var/lib/apt/lists/* /var/cache/debconf/*-old /var/log/*
 
 COPY --from=builder /usr/local/texlive /usr/local/texlive
