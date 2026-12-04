@@ -1,0 +1,16 @@
+% Compiled once at image build time to pre-generate caches that would
+% otherwise be rebuilt on every one-shot `docker run --rm`:
+%   - luaotfload OpenType caches (Harano Aji, Latin Modern, LM Math)
+%   - luatexja caches (CID / JFM / kinsoku tables)
+%   - biber's self-extracting PAR cache (via biblatex)
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{warmup.bib}
+\begin{document}
+明朝体 \textbf{太字} {\gtfamily ゴシック体} \textgt{\textbf{太ゴシック}}
+Roman \textit{Italic} \textbf{Bold} \textsf{Sans} \texttt{Mono}
+$\displaystyle \int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$ \cite{warmup}
+\printbibliography
+\end{document}

@@ -1,0 +1,34 @@
+# TeX Live packages installed on top of scheme-small (texlive/texlive:latest-small).
+# One or more package names per line; everything after '#' is ignored.
+#
+# scheme-small already provides: lualatex / luatexja / fontspec / unicode-math /
+# biblatex + biber / latexmk / uplatex + platex / dvipdfmx / hyperref / amsmath /
+# graphicx / xcolor / pgf / listings / booktabs / caption / subfig / natbib /
+# cite / geometry / microtype / mathtools / epstopdf / revtex, among others.
+
+# --- Japanese -----------------------------------------------------------------
+haranoaji                 # Harano Aji Mincho/Gothic (default font of luatexja and dvipdfmx)
+jlreq bxjscls bxbase      # modern Japanese classes (LuaLaTeX / upLaTeX)
+type1cm                   # required by bxjscls
+jsclasses japanese-otf    # jsarticle & otf.sty for upLaTeX/pLaTeX templates
+pbibtex-base              # jplain.bst etc. for upbibtex/pbibtex
+ptex-fontmaps             # dvipdfmx font maps (kanji-config-updmap)
+pxjahyper                 # hyperref bookmarks for upLaTeX/pLaTeX
+
+# --- Bibliography -------------------------------------------------------------
+csquotes                  # recommended with biblatex
+biblatex-trad biblatex-software   # biblatex styles used by acmart
+
+# --- Frequently used in papers / conference templates ----------------------
+siunitx cleveref multirow makecell threeparttable
+algorithms algorithmicx algorithm2e
+placeins preprint sttools # preprint = balance.sty, sttools = stfloats.sty
+comment xurl adjustbox collectbox wrapfig mwe
+aliascnt                  # required by llncs
+# fonts used by IEEEtran / acmart / elsarticle / ieicej (Times-like, Libertine, Inconsolata)
+newtx txfonts helvetic courier libertine libertinus-fonts inconsolata
+# acmart dependencies
+totpages environ trimspaces ncctools hyperxmp draftwatermark
+
+# --- Tools --------------------------------------------------------------------
+chktex latexindent latexdiff texcount
