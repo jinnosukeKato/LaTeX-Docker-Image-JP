@@ -1,0 +1,54 @@
+% Smoke test for the "modern packages" listed in docker/texlive-packages.txt.
+\documentclass[a4paper]{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{tabularray}
+\usepackage{nicematrix}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{circuitikz}
+\usepackage{tikz-cd}
+\usepackage{piton}
+\usepackage{algpseudocodex}
+\usepackage{fontawesome7}
+\usepackage{orcidlink}
+\usepackage{todonotes}
+\usepackage{tasks}
+\usepackage{hyperref}
+\usepackage{zref-clever}
+
+\begin{document}
+\section{表}\label{sec:table}
+\begin{tblr}{colspec={lXr}, hlines, row{1}={font=\bfseries}}
+  項目 & 説明 & 値 \\
+  Alpha & tabularray による表 & 1.0 \\
+  ベータ & 日本語を含むセル & 2.5 \\
+\end{tblr}
+
+$\begin{pNiceMatrix} 1 & 2 \\ 3 & 4 \end{pNiceMatrix}$
+
+\begin{tcolorbox}[title=tcolorbox]
+囲み枠のテスト \faIcon{github} \orcidlink{0000-0000-0000-0000}
+\end{tcolorbox}
+
+\section{図}
+\begin{tikzpicture}
+  \begin{axis}[width=5cm] \addplot {x^2}; \end{axis}
+\end{tikzpicture}
+\begin{circuitikz} \draw (0,0) to[R=$R$] (2,0); \end{circuitikz}
+\begin{tikzcd} A \arrow[r] & B \end{tikzcd}
+
+\section{コードとアルゴリズム}
+\begin{Piton}
+def square(x):
+    return x * x
+\end{Piton}
+\begin{algorithmic}
+  \State $x \gets 0$
+\end{algorithmic}
+
+\section{その他}
+\zcref{sec:table}
+\todo{todonotes}
+\begin{tasks}(2) \task A \task B \end{tasks}
+\end{document}

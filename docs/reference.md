@@ -7,6 +7,7 @@
 - エンジン: LuaLaTeX（既定）、upLaTeX、pLaTeX、pdfLaTeX、XeLaTeX
 - 日本語: luatexja、原ノ味フォント、jlreq、jsclasses、bxjscls など
 - 文献処理: biber（biblatex）、upbibtex、pbibtex、bibtex
+- 比較的新しいパッケージ: tabularray、nicematrix、tcolorbox、pgfplots、circuitikz、tikz-cd、zref-clever、piton（LuaLaTeX 用のコードハイライト）、algpseudocodex、fontawesome7、orcidlink、todonotes など
 - ツール: latexmk、chktex、latexindent、latexdiff、texcount
 - EPS 形式の図: ghostscript で自動的に PDF に変換される
 

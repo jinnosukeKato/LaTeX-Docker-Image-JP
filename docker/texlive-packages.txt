@@ -30,5 +30,18 @@ newtx txfonts helvetic courier libertine libertinus-fonts inconsolata
 # acmart dependencies
 totpages environ trimspaces ncctools hyperxmp draftwatermark
 
+# --- Modern packages ------------------------------------------------------------
+tabularray nicematrix     # tables
+tcolorbox tikzfill pdfcol listingsutf8   # boxes (+ libraries loaded by [most])
+pgfplots circuitikz tikz-cd standalone   # plots / diagrams
+zref-clever               # cross-references (cleveref successor)
+piton                     # code highlighting for LuaLaTeX (no Python needed)
+algpseudocodex            # algorithms
+fontawesome7 orcidlink    # icons, ORCID links
+todonotes csvsimple tasks luacode
+diagbox                   # \UseTblrLibrary{diagbox}
+# dependencies not pulled in automatically by tlmgr
+marginalia fifo-stack varwidth tabto-ltx totcount tikzmark
+
 # --- Tools --------------------------------------------------------------------
 chktex latexindent latexdiff texcount
