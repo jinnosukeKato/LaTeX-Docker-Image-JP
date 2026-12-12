@@ -114,6 +114,18 @@ $latex  = 'platex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
 $bibtex = 'pbibtex %O %S';
 ```
 
+## SVG の図を使うとき
+
+`\usepackage{svg}` と `\includesvg{図のファイル名}` で、SVG をそのまま貼れます。
+コンパイル中に Inkscape で PDF に変換するため、原稿のフォルダの `.latexmkrc` に次の 1 行を書いてください。
+
+```perl
+push @extra_lualatex_options, '-shell-escape';
+```
+
+この設定を書くと、その原稿の `.tex` からコンテナ内で任意のコマンドを実行できるようになります。信頼できる原稿でだけ使ってください（既定では無効です）。
+変換結果は `svg-inkscape/` フォルダに保存されます。
+
 ## 困ったとき
 
 **PDF などのファイルが root の所有になってしまった**

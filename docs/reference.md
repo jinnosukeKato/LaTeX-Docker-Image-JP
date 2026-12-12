@@ -10,6 +10,7 @@
 - 比較的新しいパッケージ: tabularray、nicematrix、tcolorbox、pgfplots、circuitikz、tikz-cd、zref-clever、piton（LuaLaTeX 用のコードハイライト）、algpseudocodex、fontawesome7、orcidlink、todonotes など
 - ツール: latexmk、chktex、latexindent、latexdiff、texcount
 - EPS 形式の図: ghostscript で自動的に PDF に変換される
+- SVG 形式の図: svg パッケージ + Inkscape（原稿側で `-shell-escape` の有効化が必要。README の「SVG の図を使うとき」を参照）
 
 追加したパッケージの一覧は [docker/texlive-packages.txt](../docker/texlive-packages.txt) にあります。
 

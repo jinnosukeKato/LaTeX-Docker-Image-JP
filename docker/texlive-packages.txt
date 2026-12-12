@@ -40,6 +40,7 @@ algpseudocodex            # algorithms
 fontawesome7 orcidlink    # icons, ORCID links
 todonotes csvsimple tasks luacode
 diagbox                   # \UseTblrLibrary{diagbox}
+svg catchfile             # \includesvg (calls Inkscape; needs -shell-escape)
 # dependencies not pulled in automatically by tlmgr
 marginalia fifo-stack varwidth tabto-ltx totcount tikzmark
 

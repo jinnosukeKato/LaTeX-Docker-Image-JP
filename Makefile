@@ -50,7 +50,7 @@ size:
 clean:
 	-$(RUN) -w "$(TEST_DIR)" $(IMAGE) latexmk -C main.tex
 	-$(RUN) -w "$(TEST_DIR)/uplatex" $(IMAGE) latexmk -C main.tex
-	-$(RUN) -w "$(TEST_DIR)/packages" $(IMAGE) latexmk -C main.tex
+	-$(RUN) -w "$(TEST_DIR)/packages" $(IMAGE) sh -c 'latexmk -C main.tex; rm -rf svg-inkscape'
 
 shell:
 	$(DOCKER) run --rm -it --user $(UID):$(GID) -v "$(CURDIR)":"$(CURDIR)" -w "$(CURDIR)" $(IMAGE) bash

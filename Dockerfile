@@ -68,11 +68,13 @@ LABEL org.opencontainers.image.title="tex-env" \
 # lib*-perl   : modules required by latexindent
 # ghostscript : EPS -> PDF conversion (epstopdf) for figures
 # libfontconfig1 : xetex
+# inkscape    : SVG -> PDF conversion for the svg package (\includesvg); ~290 MB
+# fontconfig  : fc-cache, so Inkscape can find the TeX Live Japanese fonts
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         perl libyaml-tiny-perl libfile-homedir-perl libunicode-linebreak-perl \
-        ghostscript libfontconfig1; \
+        ghostscript libfontconfig1 inkscape fontconfig; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /var/cache/debconf/*-old /var/log/*
 
@@ -95,7 +97,8 @@ ENV PATH=/usr/local/texlive/bin:$PATH \
 # latexmk system RC file (overridable by the project's own .latexmkrc)
 COPY config/latexmkrc /etc/latexmkrc
 
-# Pre-generate caches so that one-shot runs start fast.
+# Pre-generate caches so that one-shot runs start fast (after exposing the
+# Harano Aji fonts to fontconfig/Inkscape, so luaotfload indexes the same set).
 #   1. All heavy caches go to TEXMFSYSVAR (read-only at run time, searched via
 #      TEXMFCACHE=$TEXMFSYSVAR:$TEXMFVAR): luaotfload font index, OpenType
 #      caches and luatexja tables produced by compiling warmup.tex.
@@ -107,6 +110,11 @@ COPY config/latexmkrc /etc/latexmkrc
 #      modules loaded later) and take inc.lock in that directory.
 COPY docker/warmup.tex docker/warmup.bib /tmp/warmup/
 RUN set -eux; \
+    # let Inkscape (fontconfig) render Japanese text with Harano Aji
+    printf '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig><dir>%s</dir></fontconfig>\n' \
+        "$(kpsewhich -var-value=TEXMFDIST)/fonts/opentype/public/haranoaji" \
+        > /etc/fonts/conf.d/09-texlive-haranoaji.conf; \
+    fc-cache -f; \
     sysvar="$(kpsewhich -var-value=TEXMFSYSVAR)"; \
     TEXMFVAR="$sysvar" luaotfload-tool --update --force; \
     cd /tmp/warmup; \

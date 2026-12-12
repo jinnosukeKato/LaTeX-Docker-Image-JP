@@ -14,6 +14,7 @@
 \usepackage{orcidlink}
 \usepackage{todonotes}
 \usepackage{tasks}
+\usepackage{svg} % needs -shell-escape: see ./.latexmkrc
 \usepackage{hyperref}
 \usepackage{zref-clever}
 
@@ -37,6 +38,8 @@ $\begin{pNiceMatrix} 1 & 2 \\ 3 & 4 \end{pNiceMatrix}$
 \end{tikzpicture}
 \begin{circuitikz} \draw (0,0) to[R=$R$] (2,0); \end{circuitikz}
 \begin{tikzcd} A \arrow[r] & B \end{tikzcd}
+
+\includesvg[width=4cm]{figure}
 
 \section{コードとアルゴリズム}
 \begin{Piton}
